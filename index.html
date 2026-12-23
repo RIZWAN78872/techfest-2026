@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | KLH Technical Symposium</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; line-height: 1.6; }
+    header { background: #0f172a; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 1.4rem; color: #38bdf8; }
+    nav a { color: #e2e8f0; text-decoration: none; margin-left: 1.2rem; font-weight: 500; }
+    nav a:hover { color: #38bdf8; }
+    .banner { background: linear-gradient(135deg, #1e3a8a, #0284c7); color: #fff; text-align: center; padding: 3.5rem 1rem; }
+    .banner h2 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .banner p { max-width: 650px; margin: 0 auto 1.5rem; opacity: 0.9; }
+    .btn { background: #38bdf8; color: #0f172a; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn:hover { background: #7dd3fc; }
+    .container { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; }
+    .filters { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .filter-btn { background: #fff; border: 1px solid #cbd5e1; padding: 0.45rem 1rem; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .filter-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card { background: #fff; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; width: fit-content; }
+    .card h3 { margin-bottom: 0.5rem; color: #0f172a; }
+    .card p { font-size: 0.92rem; color: #475569; margin-bottom: 1rem; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 1rem; }
+    .reg-box { background: #fff; padding: 2rem; border-radius: 10px; max-width: 550px; margin: 2rem auto; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .reg-box h3 { margin-bottom: 1rem; text-align: center; }
+    form { display: flex; flex-direction: column; gap: 0.85rem; }
+    input, select { padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem; margin-top: 3rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TechFest 2026</h1>
+    <nav>
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+    </nav>
+  </header>
+
+  <div class="banner">
+    <h2>Annual CSE Technical Symposium</h2>
+    <p>Join coding marathons, web development sprints, and hardware hackathons at KL University Hyderabad.</p>
+    <a href="#register"><button class="btn">Register Now</button></a>
+  </div>
+
+  <div class="container" id="events">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+      <button class="filter-btn" onclick="filterEvents('coding', this)">Coding</button>
+      <button class="filter-btn" onclick="filterEvents('web', this)">Web Dev</button>
+      <button class="filter-btn" onclick="filterEvents('hardware', this)">IoT & Hardware</button>
+    </div>
+
+    <div class="grid" id="event-list">
+      <div class="card" data-category="coding">
+        <div>
+          <span class="badge">CODING</span>
+          <h3>AlgoRush Java Challenge</h3>
+          <p>Solve data structures, recursion, and sorting problems against the clock.</p>
+        </div>
+        <div>
+          <div class="meta">Venue: Lab H0-10 | Team: Individual</div>
+          <button class="btn" onclick="selectEvent('AlgoRush Java Challenge')">Select Event</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="web">
+        <div>
+          <span class="badge">WEB DEV</span>
+          <h3>Frontend UI Sprint</h3>
+          <p>Design and deploy a responsive webpage from scratch using HTML, CSS, and JS.</p>
+        </div>
+        <div>
+          <div class="meta">Venue: Seminar Hall 2 | Team: 1–2 Members</div>
+          <button class="btn" onclick="selectEvent('Frontend UI Sprint')">Select Event</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="hardware">
+        <div>
+          <span class="badge">IOT & HARDWARE</span>
+          <h3>Smart Campus IoT Expo</h3>
+          <p>Showcase working sensor prototypes built with ESP8266 and ESP32 microcontrollers.</p>
+        </div>
+        <div>
+          <div class="meta">Venue: Innovation Block | Team: 2–4 Members</div>
+          <button class="btn" onclick="selectEvent('Smart Campus IoT Expo')">Select Event</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-box" id="register">
+      <h3>Event Registration</h3>
+      <form onsubmit="submitReg(event)">
+        <input type="text" id="sname" placeholder="Student Full Name" required>
+        <input type="text" id="sroll" placeholder="Roll Number (e.g., 2610030421)" required>
+        <select id="sevent" required>
+          <option value="">-- Choose an Event --</option>
+          <option value="AlgoRush Java Challenge">AlgoRush Java Challenge</option>
+          <option value="Frontend UI Sprint">Frontend UI Sprint</option>
+          <option value="Smart Campus IoT Expo">Smart Campus IoT Expo</option>
+        </select>
+        <button type="submit" class="btn">Confirm Registration</button>
+      </form>
+      <p id="reg-msg" style="margin-top: 1rem; color: #0284c7; font-weight: 600; text-align: center;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>TechFest 2026 | Developed by Mohammed Rizwan (2610030421) — KL University Hyderabad</p>
+  </footer>
+
+  <script>
+    function filterEvents(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+    function selectEvent(eventName) {
+      document.getElementById('sevent').value = eventName;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    }
+    function submitReg(e) {
+      e.preventDefault();
+      const name = document.getElementById('sname').value;
+      const ev = document.getElementById('sevent').value;
+      document.getElementById('reg-msg').textContent = `Success! ${name} is registered for ${ev}.`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
